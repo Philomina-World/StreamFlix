@@ -628,23 +628,30 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         PAGE 11: WATCH MOVIE PAGE
-         ========================================================= -->
-    <section id="page-11" class="page">
-      <div class="brand-logo small">STREAMFLIX</div>
-      <div class="panel">
-        <h2>Now Watching: <span id="watching-movie-label" style="color: var(--neon-pink);">Enter Movie Here</span></h2>
-        
-        <div class="filler-box" style="min-height: 260px; display: flex; align-items: center; justify-content: center;">
-          [Watch Movie Player Area — Blank for now]
-        </div>
+     <!-- =========================================================
+       PAGE 11: WATCH MOVIE PAGE
+       ========================================================= -->
+  <section id="page-11" class="page">
+    <div class="brand-logo small">STREAMFLIX</div>
+    <div class="panel">
+      <h2>Now Watching: <span id="watching-movie-label" style="color: var(--neon-pink);">Enter Movie Here</span></h2>
+      <p id="active-prefs-label" class="status-toast"></p>
 
-        <div class="nav-footer">
-          <button class="pixel-btn secondary" onclick="goToPage('page-5')">Return to Home</button>
-        </div>
+      <div class="video-wrapper">
+        <iframe
+          id="movie-iframe"
+          src=""
+          title="StreamFlix Movie Player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
       </div>
-    </section>
+
+      <div class="nav-footer">
+        <button class="pixel-btn secondary" onclick="returnHomeFromPlayer()">Return to Home</button>
+      </div>
+    </div>
+  </section>
 
   </main>
 
