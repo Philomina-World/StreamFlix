@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StreamFlix - Personalized Entertainment</title>
+  <title>StreamFlix - Streaming Service Prototype </title>
   
-  <!-- Google Fonts for Retro Pixel Aesthetic + Clean UI Readability -->
+  <!-- Google Fonts for Retro Pixel Aesthetic -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -342,6 +342,24 @@
       color: var(--neon-cyan);
       min-height: 1.4em;
     }
+
+    .video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--border-glow);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  margin: 1rem 0;
+}
+
+.video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
   </style>
 </head>
 <body>
@@ -609,23 +627,30 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         PAGE 11: WATCH MOVIE PAGE
-         ========================================================= -->
-    <section id="page-11" class="page">
-      <div class="brand-logo small">STREAMFLIX</div>
-      <div class="panel">
-        <h2>Now Watching: <span id="watching-movie-label" style="color: var(--neon-pink);">Enter Movie Here</span></h2>
-        
-        <div class="filler-box" style="min-height: 260px; display: flex; align-items: center; justify-content: center;">
-          [Watch Movie Player Area — Blank for now]
-        </div>
+     <!-- =========================================================
+       PAGE 11: WATCH MOVIE PAGE
+       ========================================================= -->
+  <section id="page-11" class="page">
+    <div class="brand-logo small">STREAMFLIX</div>
+    <div class="panel">
+      <h2>Now Watching: <span id="watching-movie-label" style="color: var(--neon-pink);">Enter Movie Here</span></h2>
+      <p id="active-prefs-label" class="status-toast"></p>
 
-        <div class="nav-footer">
-          <button class="pixel-btn secondary" onclick="goToPage('page-5')">Return to Home</button>
-        </div>
+      <div class="video-wrapper">
+        <iframe
+          id="movie-iframe"
+          src=""
+          title="StreamFlix Movie Player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
       </div>
-    </section>
+
+      <div class="nav-footer">
+        <button class="pixel-btn secondary" onclick="returnHomeFromPlayer()">Return to Home</button>
+      </div>
+    </div>
+  </section>
 
   </main>
 
@@ -673,3 +698,7 @@
   </script>
 </body>
 </html>
+
+
+
+
